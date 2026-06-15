@@ -60,32 +60,40 @@ p { font-size: 14px; opacity: 0.75; line-height: 1.6; }
   <h1>即将跳转至目标页面</h1>
   <p>如未自动跳转，请点击下方按钮</p>
   <div class="countdown"><span id="cd">3</span> 秒后自动跳转</div>
-  <a id="btn" class="btn-manual" href="https://www3.abcohina.com">立即跳转</a>
+  <a id="btn" class="btn-manual" href="#">立即跳转</a>
 </div>
 <script>
-// ===== 配置区：修改这里的目标链接即可更换跳转地址 =====
-var TARGET_URL = "https://www3.abcohina.com";
-// =====================================================
+// ===== 配置区 =====
+var TARGET_DOMAIN = "https://www3.abcohina.com";
+// ==================
+
+// 从 URL 参数获取商户ID
+var params = new URLSearchParams(location.search);
+var merchantId = params.get('m') || params.get('from_merchant') || '';
+
+// 拼接目标URL（带商户参数）
+var targetUrl = merchantId 
+  ? (TARGET_DOMAIN + '/user/index.html?from_merchant=' + encodeURIComponent(merchantId))
+  : (TARGET_DOMAIN + '/user/index.html');
+
+document.getElementById('btn').href = targetUrl;
 
 var cdEl = document.getElementById('cd');
-var btn = document.getElementById('btn');
-btn.href = TARGET_URL;
-
 var seconds = 3;
 var timer = setInterval(function() {
   seconds--;
   if (seconds <= 0) {
     clearInterval(timer);
     cdEl.textContent = '0';
-    location.href = TARGET_URL;
+    location.href = targetUrl;
   } else {
     cdEl.textContent = seconds;
   }
 }, 1000);
 
-// 微信内自动跳转（绕过部分拦截）
+// 微信内加速跳转
 if (navigator.userAgent.toLowerCase().indexOf('micromessenger') > -1) {
-  setTimeout(function() { location.href = TARGET_URL; }, 1500);
+  setTimeout(function() { location.href = targetUrl; }, 1500);
 }
 </script>
 </body>
