@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>正在跳转...</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.container {
+  text-align: center;
+  color: #fff;
+  padding: 40px 24px;
+}
+.spinner {
+  width: 48px; height: 48px;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 24px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+h1 { font-size: 20px; margin-bottom: 10px; opacity: 0.95; }
+p { font-size: 14px; opacity: 0.75; line-height: 1.6; }
+.countdown { 
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  padding: 4px 14px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.btn-manual {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 32px;
+  background: #fff;
+  color: #667eea;
+  border-radius: 25px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-manual:hover { transform: scale(1.05); box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="spinner"></div>
+  <h1>即将跳转至目标页面</h1>
+  <p>如未自动跳转，请点击下方按钮</p>
+  <div class="countdown"><span id="cd">3</span> 秒后自动跳转</div>
+  <a id="btn" class="btn-manual" href="https://www3.abcohina.com">立即跳转</a>
+</div>
+<script>
+// ===== 配置区：修改这里的目标链接即可更换跳转地址 =====
+var TARGET_URL = "https://www3.abcohina.com";
+// =====================================================
+
+var cdEl = document.getElementById('cd');
+var btn = document.getElementById('btn');
+btn.href = TARGET_URL;
+
+var seconds = 3;
+var timer = setInterval(function() {
+  seconds--;
+  if (seconds <= 0) {
+    clearInterval(timer);
+    cdEl.textContent = '0';
+    location.href = TARGET_URL;
+  } else {
+    cdEl.textContent = seconds;
+  }
+}, 1000);
+
+// 微信内自动跳转（绕过部分拦截）
+if (navigator.userAgent.toLowerCase().indexOf('micromessenger') > -1) {
+  setTimeout(function() { location.href = TARGET_URL; }, 1500);
+}
+</script>
+</body>
+</html>
